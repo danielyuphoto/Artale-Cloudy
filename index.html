@@ -709,8 +709,13 @@
                 const today = twDate.getDay(); 
                 const hour = twDate.getHours();
                 
-                // --- 1. 報名表單邏輯 (0星期日, 6星期六 開放) ---
-                if (today === 0 || today === 6) {
+               // --- 1. 報名表單邏輯 (平常週六~週日開放 + 本週 11/25~11/29 限時提早開放) ---
+                // 注意：JS 的月份是從 0 開始算，所以 10 代表 11 月
+                const specialStart = new Date(2026, 10, 25, 0, 0, 0);
+                const specialEnd   = new Date(2026, 10, 29, 23, 59, 59, 999);
+                const isSpecialOpen = (twDate >= specialStart && twDate <= specialEnd);
+
+                if (today === 0 || today === 6 || isSpecialOpen) {
                     if (els.formContainer.style.display !== "block") {
                         els.formContainer.style.display = "block";
                         els.formMsg.style.display = "none";
@@ -718,7 +723,8 @@
                     }
                     
                     const target = new Date(twDate);
-                    if (today === 6) target.setDate(twDate.getDate() + 1);
+                    const daysUntilSunday = (today === 0) ? 0 : (7 - today);
+                    target.setDate(twDate.getDate() + daysUntilSunday);
                     target.setHours(23, 59, 59, 999);
                     
                     const diff = target - twDate;

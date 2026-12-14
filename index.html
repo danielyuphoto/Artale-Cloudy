@@ -133,7 +133,7 @@
         #lightbox { position: fixed; inset: 0; background: rgba(0, 0, 0, 0.85); z-index: 10000; opacity: 0; pointer-events: none; transition: 0.3s; flex-direction: column; }
         #lightbox.active { opacity: 1; pointer-events: auto; }
         #lightbox-img { max-width: 90%; max-height: 80vh; border-radius: 8px; border: 3px solid white; transition: opacity 0.2s; }
-        #lightbox-caption { color: white; font-size: 22px; margin-top: 15px; text-shadow: 1px 1px 3px rgba(0,0,0,0.8); }
+        #lightbox-caption { color: white; font-size: 22px; margin-top: 15px; text-shadow: 1px 1px 3px rgba(0,0,0,0.8); text-align: center; padding: 0 15px; }
         .lightbox-nav, #lightbox-close { position: absolute; color: white; border: none; cursor: pointer; }
         .lightbox-nav { top: 50%; transform: translateY(-50%); font-size: 40px; background: rgba(0,0,0,0.5); border-radius: 50%; width: 60px; height: 60px; transition: 0.3s; }
         .lightbox-nav:hover { background: rgba(0,0,0,0.8); }
@@ -199,122 +199,6 @@
         .footer-container { margin-top: 30px; }
         .nameplate { height: 110px; max-width: 95%; object-fit: contain; filter: drop-shadow(0 4px 6px rgba(0,0,0,0.2)); }
 
-        /* ================= 10. 原生報名表單專屬樣式 ================= */
-        .cute-form {
-            background: rgba(255, 255, 255, 0.95); padding: 25px 30px; border-radius: 16px;
-            box-shadow: inset 0 2px 10px rgba(0,0,0,0.05); text-align: left;
-            border: 2px dashed #c0392b; margin-top: 15px;
-        }
-        .form-title { color: #c0392b; font-size: 26px; text-align: center; margin: 0 0 5px; }
-        .form-subtitle { color: #7f8c8d; text-align: center; font-size: 16px; margin-bottom: 25px; }
-        .form-section-title { font-size: 18px; font-weight: bold; color: #27ae60; margin: 15px 0 10px; border-bottom: 2px solid rgba(39, 174, 96, 0.2); padding-bottom: 5px; }
-        
-        .form-grid-3 { display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: 15px; }
-        .form-grid-4 { display: grid; grid-template-columns: repeat(auto-fit, minmax(150px, 1fr)); gap: 15px; }
-        
-        .cute-form label { display: flex; flex-direction: column; font-size: 15px; color: #2c3e50; font-weight: bold; gap: 5px; }
-        
-        .cute-form input[type="text"], 
-        .cute-form input[type="number"], 
-        .cute-form select, 
-        .cute-form textarea {
-            padding: 10px; border: 1px solid #bdc3c7; border-radius: 8px; 
-            font-family: inherit; font-size: 16px; transition: 0.3s; 
-            width: 100%; box-sizing: border-box; background: #fff;
-        }
-        .cute-form select { cursor: pointer; appearance: auto; }
-        
-        .cute-form input:focus, .cute-form select:focus, .cute-form textarea:focus { 
-            border-color: #27ae60; outline: none; box-shadow: 0 0 8px rgba(39, 174, 96, 0.3); 
-        }
-        .cute-form textarea { resize: vertical; }
-
-        .form-submit-btn {
-            display: block; width: 100%; padding: 15px; margin-top: 25px;
-            background: linear-gradient(135deg, #c0392b, #a1281e); color: white; border: none; border-radius: 12px;
-            font-size: 20px; font-weight: bold; cursor: pointer; transition: 0.3s; font-family: inherit;
-        }
-        .form-submit-btn:hover { background: linear-gradient(135deg, #a1281e, #7a1d15); transform: translateY(-3px); box-shadow: 0 8px 15px rgba(0,0,0,0.2); }
-        .form-submit-btn:disabled { background: #95a5a6; cursor: not-allowed; transform: none; box-shadow: none; }
-
-        /* ================= 11. 🎅 首頁上空持續巡航發禮物的聖誕老人 ================= */
-        #patrol-santa-wrapper {
-            position: fixed;
-            top: 5vh;
-            left: 0;
-            z-index: 9995;
-            pointer-events: none;
-            animation: flightX 24s linear infinite;
-            will-change: transform;
-        }
-        #patrol-santa-flipper {
-            animation: flightFlip 24s step-end infinite;
-        }
-        #patrol-santa-img {
-            width: 220px; 
-            height: auto;
-            filter: drop-shadow(0 10px 15px rgba(255, 255, 255, 0.6));
-            animation: flightBob 2.5s ease-in-out infinite alternate;
-            will-change: transform;
-        }
-        /* 進場前先暫停巡航，進入首頁才開始飛 */
-        #patrol-santa-wrapper, #patrol-santa-flipper, #patrol-santa-img {
-            animation-play-state: paused;
-        }
-        #patrol-santa-wrapper.santa-active,
-        #patrol-santa-wrapper.santa-active #patrol-santa-flipper,
-        #patrol-santa-wrapper.santa-active #patrol-santa-img {
-            animation-play-state: running;
-        }
-
-        @keyframes flightX {
-            0% { transform: translateX(-30vw); }
-            49.99% { transform: translateX(110vw); }
-            50% { transform: translateX(110vw); }
-            100% { transform: translateX(-30vw); }
-        }
-        @keyframes flightFlip {
-            0% { transform: scaleX(1); }
-            49.99% { transform: scaleX(1); } 
-            50% { transform: scaleX(-1); }
-            99.99% { transform: scaleX(-1); }
-            100% { transform: scaleX(1); }
-        }
-        @keyframes flightBob {
-            0% { transform: translateY(-20px); }
-            100% { transform: translateY(20px); }
-        }
-
-        /* 🎁 動態掉落的禮物與雪花 */
-        .trail-item {
-            position: absolute;
-            pointer-events: none;
-            opacity: 0.9;
-            filter: drop-shadow(0 0 5px rgba(255,255,255,0.8));
-            animation: trailFall linear forwards;
-            z-index: 9994;
-            will-change: transform, opacity;
-        }
-        @keyframes trailFall {
-            0% { transform: translate(0, 0) rotate(0deg); opacity: 1; }
-            100% { transform: translate(var(--endX), 100vh) rotate(var(--endRot)); opacity: 0; }
-        }
-
-        /* 💥 點擊冰晶魔法爆破 */
-        .xmas-particle {
-            position: fixed;
-            pointer-events: none;
-            z-index: 99999;
-            font-size: 20px;
-            animation: popOut 0.8s cubic-bezier(0.175, 0.885, 0.32, 1.275) forwards;
-            filter: drop-shadow(0 0 6px rgba(0, 255, 255, 0.6));
-            will-change: transform, opacity;
-        }
-        @keyframes popOut {
-            0% { transform: translate(0, 0) scale(0.2); opacity: 1; }
-            100% { transform: translate(var(--tx), var(--ty)) scale(1.5) rotate(var(--rot)); opacity: 0; }
-        }
-
         /* ================= 8. 🎄 聖誕節開場遮罩區 ================= */
         #xmas-intro {
             position: fixed; top: 0; left: 0; width: 100vw; height: 100vh; z-index: 100000;
@@ -322,7 +206,6 @@
             background: #000; overflow: hidden; 
             transition: opacity 1s ease-in-out;
         }
-
         #xmas-bg {
             position: absolute; top: 0; left: 0; width: 100%; height: 100%;
             background: url('聖誕村.jpg') center/cover no-repeat;
@@ -330,7 +213,6 @@
             transform-origin: 55.31% 95%;
             animation: warmPulse 4s infinite alternate ease-in-out;
         }
-        
         @keyframes warmPulse {
             0% { filter: brightness(0.9) contrast(1.05); transform: scale(1.01); }
             100% { filter: brightness(1.1) contrast(1.1); transform: scale(1.03); }
@@ -353,7 +235,6 @@
             box-shadow: 0 0 30px rgba(241, 196, 15, 0.4); outline: none; transition: 0.3s;
         }
         .intro-text-btn:hover { background: rgba(231, 76, 60, 1); transform: scale(1.05); }
-        
         @keyframes xmasPulse { 
             0% { box-shadow: 0 0 20px rgba(241, 196, 15, 0.4); } 
             50% { box-shadow: 0 0 40px rgba(241, 196, 15, 0.8); } 
@@ -366,7 +247,6 @@
             70% { filter: brightness(0.2); opacity: 1; }
             100% { filter: brightness(0); opacity: 0; }
         }
-
         /* 🎬 動畫二：聖誕老人從左上方滑進門口 55.31% 95% */
         @keyframes santaDive {
             0% { transform: translate(-10vw, -10vh) scale(4) rotate(15deg); opacity: 0; }
@@ -381,6 +261,99 @@
         .entering-xmas #xmas-bg { animation: fadeToBlack 3s ease-in-out forwards; }
         .entering-xmas #intro-santa { animation: santaDive 3s cubic-bezier(0.25, 0.1, 0.25, 1) forwards; }
         .intro-hidden { opacity: 0 !important; pointer-events: none; }
+
+        /* ================= 10. 原生報名表單專屬樣式 ================= */
+        .cute-form {
+            background: rgba(255, 255, 255, 0.95); padding: 25px 30px; border-radius: 16px;
+            box-shadow: inset 0 2px 10px rgba(0,0,0,0.05); text-align: left;
+            border: 2px dashed #c0392b; margin-top: 15px;
+        }
+        .form-title { color: #c0392b; font-size: 26px; text-align: center; margin: 0 0 5px; }
+        .form-subtitle { color: #7f8c8d; text-align: center; font-size: 16px; margin-bottom: 25px; }
+        .form-section-title { font-size: 18px; font-weight: bold; color: #27ae60; margin: 15px 0 10px; border-bottom: 2px solid rgba(39, 174, 96, 0.2); padding-bottom: 5px; }
+        
+        .form-grid-3 { display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: 15px; }
+        .form-grid-4 { display: grid; grid-template-columns: repeat(auto-fit, minmax(150px, 1fr)); gap: 15px; }
+        
+        .cute-form label { display: flex; flex-direction: column; font-size: 15px; color: #2c3e50; font-weight: bold; gap: 5px; }
+        .cute-form input[type="text"], 
+        .cute-form input[type="number"], 
+        .cute-form select, 
+        .cute-form textarea {
+            padding: 10px; border: 1px solid #bdc3c7; border-radius: 8px; 
+            font-family: inherit; font-size: 16px; transition: 0.3s; 
+            width: 100%; box-sizing: border-box; background: #fff;
+        }
+        .cute-form select { cursor: pointer; appearance: auto; }
+        .cute-form input:focus, .cute-form select:focus, .cute-form textarea:focus { 
+            border-color: #27ae60; outline: none; box-shadow: 0 0 8px rgba(39, 174, 96, 0.3); 
+        }
+        .cute-form textarea { resize: vertical; }
+
+        .form-submit-btn {
+            display: block; width: 100%; padding: 15px; margin-top: 25px;
+            background: linear-gradient(135deg, #c0392b, #a1281e); color: white; border: none; border-radius: 12px;
+            font-size: 20px; font-weight: bold; cursor: pointer; transition: 0.3s; font-family: inherit;
+        }
+        .form-submit-btn:hover { background: linear-gradient(135deg, #a1281e, #7a1d15); transform: translateY(-3px); box-shadow: 0 8px 15px rgba(0,0,0,0.2); }
+        .form-submit-btn:disabled { background: #95a5a6; cursor: not-allowed; transform: none; box-shadow: none; }
+
+        /* ================= 11. 🎅 首頁上空持續巡航發禮物的聖誕老人 ================= */
+        #patrol-santa-wrapper {
+            position: fixed; top: 5vh; left: 0; z-index: 9995; pointer-events: none;
+            animation: flightX 24s linear infinite; will-change: transform;
+        }
+        #patrol-santa-flipper { animation: flightFlip 24s step-end infinite; }
+        #patrol-santa-img {
+            width: 220px; height: auto;
+            filter: drop-shadow(0 10px 15px rgba(255, 255, 255, 0.6));
+            animation: flightBob 2.5s ease-in-out infinite alternate; will-change: transform;
+        }
+        /* 進場前先暫停巡航，進入首頁才開始飛 */
+        #patrol-santa-wrapper, #patrol-santa-flipper, #patrol-santa-img { animation-play-state: paused; }
+        #patrol-santa-wrapper.santa-active,
+        #patrol-santa-wrapper.santa-active #patrol-santa-flipper,
+        #patrol-santa-wrapper.santa-active #patrol-santa-img { animation-play-state: running; }
+
+        @keyframes flightX {
+            0% { transform: translateX(-30vw); }
+            49.99% { transform: translateX(110vw); }
+            50% { transform: translateX(110vw); }
+            100% { transform: translateX(-30vw); }
+        }
+        @keyframes flightFlip {
+            0% { transform: scaleX(1); }
+            49.99% { transform: scaleX(1); } 
+            50% { transform: scaleX(-1); }
+            99.99% { transform: scaleX(-1); }
+            100% { transform: scaleX(1); }
+        }
+        @keyframes flightBob {
+            0% { transform: translateY(-20px); }
+            100% { transform: translateY(20px); }
+        }
+
+        /* 🎁 動態掉落的禮物與雪花 */
+        .trail-item {
+            position: absolute; pointer-events: none; opacity: 0.9;
+            filter: drop-shadow(0 0 5px rgba(255,255,255,0.8));
+            animation: trailFall linear forwards; z-index: 9994; will-change: transform, opacity;
+        }
+        @keyframes trailFall {
+            0% { transform: translate(0, 0) rotate(0deg); opacity: 1; }
+            100% { transform: translate(var(--endX), 100vh) rotate(var(--endRot)); opacity: 0; }
+        }
+
+        /* 💥 點擊冰晶魔法爆破 */
+        .xmas-particle {
+            position: fixed; pointer-events: none; z-index: 99999; font-size: 20px;
+            animation: popOut 0.8s cubic-bezier(0.175, 0.885, 0.32, 1.275) forwards;
+            filter: drop-shadow(0 0 6px rgba(0, 255, 255, 0.6)); will-change: transform, opacity;
+        }
+        @keyframes popOut {
+            0% { transform: translate(0, 0) scale(0.2); opacity: 1; }
+            100% { transform: translate(var(--tx), var(--ty)) scale(1.5) rotate(var(--rot)); opacity: 0; }
+        }
 
         /* ================= 12. 🏆 黃金號外條 & 極機密檔案頁 ================= */
         .golden-banner {
@@ -425,7 +398,7 @@
         .secret-title { font-size: 30px; color: #b7791f; margin: 0 0 10px; text-shadow: 1px 1px 2px rgba(0,0,0,0.1); }
         .secret-desc { font-size: 19px; color: #5d4037; margin: 0 0 25px; line-height: 1.7; }
 
-        /* 神祕剪影盒 + 99.9% 進度條 */
+        /* 神祕剪影盒 + 99.9% 進度條 (從左往右充能) */
         .mystery-silhouette {
             max-width: 520px; height: 180px; margin: 0 auto 22px; border-radius: 16px;
             background: radial-gradient(circle, rgba(241,196,15,0.28) 0%, rgba(25,20,15,0.92) 72%);
@@ -556,7 +529,7 @@
     <div id="lightbox" class="flex-center">
         <button id="lightbox-close">✖</button>
         <button id="lightbox-prev" class="lightbox-nav">◀</button>
-        <img id="lightbox-img" src="" alt="放大照片">
+        <img id="lightbox-img" alt="放大照片">
         <div id="lightbox-caption"></div>
         <button id="lightbox-next" class="lightbox-nav">▶</button>
     </div>
@@ -856,8 +829,8 @@
 
                     <!-- 表單關閉時顯示的訊息 -->
                     <div id="closedMessage" style="display: none; padding: 120px 20px;">
-                        <h3 style="color: #e67e22; font-size: 32px; font-weight: bold; margin-bottom: 20px;">下週王團固定團/換團 申請於每週六至週日開放~</h3>
-                        <p style="font-size: 22px; color: #7f8c8d;">請於週末期間回來填寫喔！</p>
+                        <h3 style="color: #e67e22; font-size: 32px; font-weight: bold; margin-bottom: 20px;">下週王團固定團/換團 申請於每週五至週日開放~</h3>
+                        <p style="font-size: 22px; color: #7f8c8d;">請於週五至週日期間回來填寫喔！</p>
                     </div>
                 </div>
             </div>
@@ -873,12 +846,12 @@
                         <button data-url="https://docs.google.com/spreadsheets/d/18ScfVsNY4OSDRs3fy71uTyHmD27eYFbvffn0XQ8YrYE/htmlembed?widget=false&chrome=false&gid=1399000704">蝴蝶/炎魔團</button>
                     </div>
                     <div class="glass-panel roster-card">
-                        <iframe id="rosterIframe" src="https://docs.google.com/spreadsheets/d/18ScfVsNY4OSDRs3fy71uTyHmD27eYFbvffn0XQ8YrYE/htmlembed?widget=false&chrome=false&gid=1226617695" class="embed-container" title="每週突襲王團隊伍" loading="lazy"></iframe>
+                        <iframe id="rosterIframe" class="embed-container" title="每週突襲王團隊伍" loading="lazy"></iframe>
                     </div>
                 </div>
                 <!-- 排班維護期間的遮罩畫面 -->
                 <div id="rosterClosedMessage" class="glass-panel" style="display: none; padding: 120px 20px; text-align: center; margin-top: 15px;">
-                    <h3 style="color: #e67e22; font-size: 32px; font-weight: bold; margin-bottom: 20px;">幹部們努力安排隊伍中，敬請期待>&lt;</h3>
+                    <h3 style="color: #e67e22; font-size: 32px; font-weight: bold; margin-bottom: 20px;">幹部們努力安排隊伍中，敬請期待&gt;&lt;</h3>
                     <p style="font-size: 22px; color: #7f8c8d;">每週二 18:00 將自動公佈最新排定名單！</p>
                 </div>
             </div>
@@ -945,7 +918,7 @@
                         <h3 id="secretRevealTitle" class="secret-reveal-title"></h3>
                         <p id="secretRevealSub" class="secret-reveal-sub"></p>
                         <div class="secret-reveal-frame">
-                            <img id="secretRevealImg" src="" alt="200等專屬名牌" data-index="0" data-group="g-secret" class="lightbox-trigger">
+                            <img id="secretRevealImg" alt="200等專屬名牌" data-index="0" data-group="g-secret" class="lightbox-trigger">
                             <div id="secretRevealCaption" class="photo-caption" style="display: none;"></div>
                         </div>
                         <p style="margin-top: 15px; font-size: 16px; color: #7f8c8d;">（點擊專屬名牌可全螢幕放大欣賞 ✨）</p>
@@ -1013,7 +986,8 @@
                 countDisp: document.getElementById("countdownDisplay"),
                 timerText: document.getElementById("timerText"),
                 rosterWrap: document.getElementById("rosterContainerWrapper"), 
-                rosterMsg: document.getElementById("rosterClosedMessage")      
+                rosterMsg: document.getElementById("rosterClosedMessage"),
+                rosterIframe: document.getElementById("rosterIframe")
             };
 
             function getTaiwanTime() {
@@ -1027,7 +1001,8 @@
                 const today = twDate.getDay(); 
                 const hour = twDate.getHours();
                 
-                if (today === 0 || today === 6) {
+                // --- 1. 報名表單邏輯 (每週五 00:00 ~ 週日 23:59:59 開放) ---
+                if (today === 5 || today === 6 || today === 0) {
                     if (els.formContainer.style.display !== "block") {
                         els.formContainer.style.display = "block";
                         els.formMsg.style.display = "none";
@@ -1035,7 +1010,8 @@
                     }
                     
                     const target = new Date(twDate);
-                    if (today === 6) target.setDate(twDate.getDate() + 1); 
+                    const daysUntilSunday = (today === 0) ? 0 : (7 - today);
+                    target.setDate(twDate.getDate() + daysUntilSunday);
                     target.setHours(23, 59, 59, 999);
                     
                     const diff = target - twDate;
@@ -1054,13 +1030,23 @@
                     }
                 }
 
-                const isRosterClosed = (today === 1) || (today === 2 && hour < 18);
+                // --- 2. 王團名單開放邏輯 (每週二 18:00 公布至隔週一 21:00) ---
+                // 維護隱藏時段：週一 21:00 ~ 週二 17:59
+                const isRosterClosed = (today === 1 && hour >= 21) || (today === 2 && hour < 18);
                 const currentWrapDisplay = isRosterClosed ? "none" : "block";
                 const currentMsgDisplay = isRosterClosed ? "block" : "none";
                 
                 if (els.rosterWrap.style.display !== currentWrapDisplay) {
                     els.rosterWrap.style.display = currentWrapDisplay;
                     els.rosterMsg.style.display = currentMsgDisplay;
+
+                    if (isRosterClosed) {
+                        // 維護期間卸載試算表，避免背景載入或被 F12 偷看排班中名單
+                        els.rosterIframe.removeAttribute("src");
+                    } else if (!els.rosterIframe.getAttribute("src")) {
+                        const activeBtn = document.querySelector(".sub-tabs button.active");
+                        if (activeBtn) els.rosterIframe.src = activeBtn.dataset.url;
+                    }
                 }
             }
             
@@ -1092,14 +1078,15 @@
         }
         function updateAH(i, val) { CONFIG.calcItems[i].ah = parseFloat(val) || 0; calculate(); }
 
-        // ================= 4. 燈箱相簿 (預載 + 平滑淡入優化版) =================
+        // ================= 4. 燈箱相簿 (預載 + 防連點殘影優化版) =================
         function initLightbox() {
             const box = document.getElementById("lightbox"), imgEl = document.getElementById("lightbox-img");
             const cap = document.getElementById("lightbox-caption"), prev = document.getElementById("lightbox-prev"), next = document.getElementById("lightbox-next");
-            let group = [], idx = 0;
+            let group = [], idx = 0, fadeTimer = null;
 
             document.querySelectorAll(".lightbox-trigger").forEach(img => {
                 img.addEventListener("click", e => {
+                    if (!e.target.getAttribute("src")) return;
                     group = Array.from(document.querySelectorAll(`img[data-group="${e.target.dataset.group}"]`));
                     idx = parseInt(e.target.dataset.index);
                     updateBox(); box.classList.add("active"); e.stopPropagation(); 
@@ -1108,15 +1095,16 @@
 
             function updateBox() {
                 const targetSrc = group[idx].src;
-                cap.textContent = group[idx].nextElementSibling.textContent;
+                cap.textContent = group[idx].nextElementSibling ? group[idx].nextElementSibling.textContent : "";
                 const showNav = group.length > 1 ? "flex" : "none";
                 prev.style.display = showNav; next.style.display = showNav;
 
+                clearTimeout(fadeTimer);
                 if (imgEl.src === targetSrc && imgEl.complete) {
                     imgEl.style.opacity = 1;
                 } else {
                     imgEl.style.opacity = 0;
-                    setTimeout(() => {
+                    fadeTimer = setTimeout(() => {
                         imgEl.onload = () => { imgEl.style.opacity = 1; };
                         imgEl.src = targetSrc;
                         if (imgEl.complete) imgEl.style.opacity = 1;
@@ -1156,6 +1144,7 @@
             
             let shuffledIndices = [];
             let currentIndex = 0;
+            let musicUnlocked = false;
 
             function shufflePlaylist() {
                 // 固定把第 0 首 (聖誕節幸福村.mp3) 排第一，其餘歌曲隨機洗牌
@@ -1173,28 +1162,44 @@
                 currentIndex = (index + CONFIG.playlist.length) % CONFIG.playlist.length;
                 const songFile = CONFIG.playlist[shuffledIndices[currentIndex]];
                 songNameDisplay.innerText = songFile.replace('.mp3', '');
-                audio.src = songFile; 
+                audio.src = encodeURIComponent(songFile); 
                 
                 if (shouldPlay) {
+                    musicUnlocked = true;
+                    cleanupAudioUnlock();
                     audio.play().catch(() => console.log("等待互動..."));
                 }
+            };
+
+            const cleanupAudioUnlock = () => {
+                document.removeEventListener("click", unlockAudio);
+                document.removeEventListener("touchend", unlockAudio);
+            };
+
+            window.unlockBgMusic = function() {
+                if (musicUnlocked || !audio.paused) {
+                    musicUnlocked = true;
+                    cleanupAudioUnlock();
+                    return;
+                }
+                musicUnlocked = true;
+                audio.play().then(cleanupAudioUnlock).catch(() => {
+                    musicUnlocked = false;
+                });
+            };
+
+            const unlockAudio = (e) => {
+                if (e.target.closest('.cute-music-player')) {
+                    musicUnlocked = true;
+                    cleanupAudioUnlock();
+                    return;
+                }
+                window.unlockBgMusic();
             };
 
             shufflePlaylist(); 
             window.playMusicEngine(0, false); 
 
-            // 開啟網頁後，點一下網頁任一處就立即播放（防手機雙重觸發，啟動後自動解除監聽）
-            const cleanupAudioUnlock = () => {
-                document.removeEventListener("click", unlockAudio);
-                document.removeEventListener("touchend", unlockAudio);
-            };
-            const unlockAudio = (e) => {
-                if (!audio.paused || e.target.closest('.cute-music-player')) {
-                    cleanupAudioUnlock();
-                    return;
-                }
-                audio.play().then(cleanupAudioUnlock).catch(() => {});
-            };
             document.addEventListener("click", unlockAudio);
             document.addEventListener("touchend", unlockAudio, { passive: true });
 
@@ -1211,6 +1216,7 @@
 
             const santaImg = document.getElementById('patrol-santa-img');
             const symbols = ['❄️', '❅', '❆', '🎄', '🎁', '🔔', '✨', '🎁'];
+            const intervalMs = window.innerWidth <= 768 ? 400 : 250;
 
             setInterval(() => {
                 // 切換到背景分頁時暫停產生，避免回來瞬間爆出一大坨
@@ -1236,7 +1242,7 @@
                     container.appendChild(flake);
                     setTimeout(() => flake.remove(), duration * 1000);
                 }
-            }, 250);
+            }, intervalMs);
         }
 
         // ================= 8. 🎄 聖誕節專屬特效區 =================
@@ -1246,6 +1252,7 @@
         // 1. 開啟開場大門
         document.getElementById('enterXmasBtn').addEventListener('click', function(e) {
             e.target.disabled = true;
+            if (window.unlockBgMusic) window.unlockBgMusic(); // 確保點敲門直接啟動首播音樂
             window.scrollTo(0, 0); // 確保進場一定在首頁最上方
             introEl.classList.add('entering-xmas');
             
@@ -1311,14 +1318,17 @@
 
                 const purposeSelect = document.getElementById('formPurpose');
                 const detailsTextarea = form.querySelector('[data-name="entry.2040299953"]'); 
-                const originalDetailsContent = detailsTextarea.value; 
+                const originalDetailsContent = detailsTextarea.value.trim(); 
 
                 textInputs.forEach(input => {
                     input.setAttribute('name', input.dataset.name);
                 });
 
                 const formData = new FormData(this);
-                formData.set('entry.2040299953', `[${purposeSelect.value}] ${originalDetailsContent}`);
+                const formattedDetails = originalDetailsContent
+                    ? `[${purposeSelect.value}] ${originalDetailsContent}`
+                    : `[${purposeSelect.value}]`;
+                formData.set('entry.2040299953', formattedDetails);
 
                 try {
                     const res = await fetch("https://cloudy-form.danielyuphoto.workers.dev/", {
@@ -1347,11 +1357,11 @@
 
         // ================= 12. 🏆 200等極機密驚喜系統 =================
         const SECRET_CONFIG = {
-            // 👇【階段一：預告期】維持 false，沒人能破解；【階段二：揭曉當天】改成 true 並填下面四行！
+            // 👇【預告期安全鎖】正式推上 GitHub 前保持 false 與空白，揭曉前 10 分鐘再改 true 並填入資料！
             isReady: false,
-            password: "",                                            // 當天要給壽星輸入的密碼（例："小丹家" 或 "200"）
-            imageSrc: "200等專屬名牌(神射手).png",                           // 當天上傳的專屬名牌檔名（需與 GitHub 檔名完全一致）
-            revealTitle: "🎉 恭喜【Ralgris(浪哥)】榮登 Lv.200 傳說之巔！ 🎉",
+            password: "",
+            imageSrc: "",
+            revealTitle: "",
             revealSub: "感謝你一路陪伴 Cloudy，這是全體夥伴為你秘密打造的專屬榮耀名牌！",
             failMessages: [
                 "🚫 密碼錯誤！別偷看啦，時候還沒到喔～",

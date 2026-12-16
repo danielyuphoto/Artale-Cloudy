@@ -133,6 +133,10 @@
         #lightbox { position: fixed; inset: 0; background: rgba(0, 0, 0, 0.85); z-index: 10000; opacity: 0; pointer-events: none; transition: 0.3s; flex-direction: column; }
         #lightbox.active { opacity: 1; pointer-events: auto; }
         #lightbox-img { max-width: 90%; max-height: 80vh; border-radius: 8px; border: 3px solid white; transition: opacity 0.2s; }
+        #lightbox-img.is-cutout {
+            border: none; border-radius: 0;
+            filter: drop-shadow(0 10px 25px rgba(0,0,0,0.6)) drop-shadow(0 0 24px rgba(241, 196, 15, 0.95));
+        }
         #lightbox-caption { color: white; font-size: 22px; margin-top: 15px; text-shadow: 1px 1px 3px rgba(0,0,0,0.8); text-align: center; padding: 0 15px; }
         .lightbox-nav, #lightbox-close { position: absolute; color: white; border: none; cursor: pointer; }
         .lightbox-nav { top: 50%; transform: translateY(-50%); font-size: 40px; background: rgba(0,0,0,0.5); border-radius: 50%; width: 60px; height: 60px; transition: 0.3s; }
@@ -444,14 +448,22 @@
         }
         .shake { animation: shakeBox 0.4s ease; }
 
-        /* 解鎖後的華麗登場畫面 */
+        /* 解鎖後的華麗登場畫面 (縮小為 1/3 + 去背輪廓金光) */
         #secretUnlockedBox { display: none; animation: revealPop 0.8s cubic-bezier(0.175, 0.885, 0.32, 1.275); }
         @keyframes revealPop { 0% { opacity: 0; transform: scale(0.75); } 100% { opacity: 1; transform: scale(1); } }
         .secret-reveal-title { font-size: 32px; color: #c0392b; margin: 0 0 10px; }
         .secret-reveal-sub { font-size: 20px; color: #2c3e50; margin: 0 0 25px; }
+        .secret-reveal-frame { padding: 10px 0; }
         .secret-reveal-frame img {
-            max-width: 100%; max-height: 360px; border-radius: 16px; border: 4px solid #f1c40f; cursor: zoom-in;
-            box-shadow: 0 15px 40px rgba(0,0,0,0.4), 0 0 40px rgba(241, 196, 15, 0.85);
+            max-width: 33%; max-height: 120px; width: auto; height: auto;
+            border: none; box-shadow: none; cursor: zoom-in;
+            filter: drop-shadow(0 8px 16px rgba(0,0,0,0.35)) drop-shadow(0 0 18px rgba(241, 196, 15, 0.9));
+            transition: transform 0.3s ease, filter 0.3s ease;
+            will-change: transform;
+        }
+        .secret-reveal-frame img:hover {
+            transform: scale(1.06);
+            filter: drop-shadow(0 10px 20px rgba(0,0,0,0.4)) drop-shadow(0 0 26px rgba(241, 196, 15, 1));
         }
 
         /* 揭曉全螢幕煙火紙花 */
@@ -506,6 +518,7 @@
             .golden-banner { flex-direction: column; text-align: center; border-radius: 20px; padding: 12px 15px; gap: 6px; margin-bottom: 18px; }
             .golden-text { font-size: 16px; }
             .secret-title, .secret-reveal-title { font-size: 24px; }
+            .secret-reveal-frame img { max-width: 85%; max-height: 100px; }
         }
     </style>
 </head>
@@ -860,8 +873,8 @@
             <div id="calcTab" class="tab-content">
                 <div class="controls glass-panel">
                     <div class="controls-row" style="border-bottom: 1px dashed rgba(0,0,0,0.2); padding-bottom: 15px;">
-                        <label>💰 基準： <input type="number" id="twdCost" value="1830" oninput="calculate()"> 台幣 = <input type="number" id="wcAmount" value="13200" oninput="calculate()"> WC</label>
-                        <label>📈 1 億楓幣 = <input type="number" id="twdRate" value="650" oninput="calculate()"> 台幣</label>
+                        <label>💰 基準： <input type="number" id="twdCost" value="1830" min="1" oninput="calculate()"> 台幣 = <input type="number" id="wcAmount" value="13200" min="1" oninput="calculate()"> WC</label>
+                        <label>📈 1 億楓幣 = <input type="number" id="twdRate" value="650" min="1" oninput="calculate()"> 台幣</label>
                     </div>
                     <div class="controls-row">
                         <label><input type="checkbox" id="vipCheck" style="width:18px; height:18px; cursor: pointer;" onchange="calculate()"> 👑 擁有拍賣場VIP (手續費 3%)</label>
@@ -918,7 +931,7 @@
                         <h3 id="secretRevealTitle" class="secret-reveal-title"></h3>
                         <p id="secretRevealSub" class="secret-reveal-sub"></p>
                         <div class="secret-reveal-frame">
-                            <img id="secretRevealImg" alt="200等專屬名牌" data-index="0" data-group="g-secret" class="lightbox-trigger">
+                            <img id="secretRevealImg" alt="200等專屬名牌" data-index="0" data-group="g-secret" data-cutout="true" class="lightbox-trigger">
                             <div id="secretRevealCaption" class="photo-caption" style="display: none;"></div>
                         </div>
                         <p style="margin-top: 15px; font-size: 16px; color: #7f8c8d;">（點擊專屬名牌可全螢幕放大欣賞 ✨）</p>
@@ -935,6 +948,9 @@
 
     <!-- JavaScript 終極優化版 -->
     <script>
+        // 開場遮罩顯示時立刻鎖住底層捲軸，避免畫面載入瞬間閃跳
+        document.body.style.overflow = 'hidden';
+
         // ================= 全局設定區 =================
         const CONFIG = {
             playlist: [
@@ -1014,14 +1030,12 @@
                     target.setDate(twDate.getDate() + daysUntilSunday);
                     target.setHours(23, 59, 59, 999);
                     
-                    const diff = target - twDate;
-                    if (diff > 0) {
-                        const d = Math.floor(diff / 86400000);
-                        const h = String(Math.floor((diff / 3600000) % 24)).padStart(2, '0');
-                        const m = String(Math.floor((diff / 60000) % 60)).padStart(2, '0');
-                        const s = String(Math.floor((diff / 1000) % 60)).padStart(2, '0');
-                        els.timerText.textContent = `${d} 天 ${h} 小時 ${m} 分 ${s} 秒`;
-                    }
+                    const diff = Math.max(0, target - twDate);
+                    const d = Math.floor(diff / 86400000);
+                    const h = String(Math.floor((diff / 3600000) % 24)).padStart(2, '0');
+                    const m = String(Math.floor((diff / 60000) % 60)).padStart(2, '0');
+                    const s = String(Math.floor((diff / 1000) % 60)).padStart(2, '0');
+                    els.timerText.textContent = `${d} 天 ${h} 小時 ${m} 分 ${s} 秒`;
                 } else {
                     if (els.formContainer.style.display !== "none") {
                         els.formContainer.style.display = "none";
@@ -1055,9 +1069,12 @@
 
         // ================= 3. 點商計算機 =================
         function calculate() {
-            const cost = parseFloat(document.getElementById('twdCost').value) || 1830;
-            const wc = parseFloat(document.getElementById('wcAmount').value) || 13200;
-            const rate = parseFloat(document.getElementById('twdRate').value) || 1;
+            const rawCost = parseFloat(document.getElementById('twdCost').value);
+            const rawWc = parseFloat(document.getElementById('wcAmount').value);
+            const rawRate = parseFloat(document.getElementById('twdRate').value);
+            const cost = rawCost > 0 ? rawCost : 1830;
+            const wc = rawWc > 0 ? rawWc : 13200;
+            const rate = rawRate > 0 ? rawRate : 650;
             const tax = document.getElementById('vipCheck').checked ? 0.03 : 0.05;
             const wcTWD = cost / wc;
             
@@ -1069,16 +1086,20 @@
                 const profit = (item.ah * (1 - tax)) - thMeso;
                 html += `<tr>
                     <td>${item.name}</td><td>${item.wc.toFixed(1)}</td><td>${thMeso.toFixed(1)}</td>
-                    <td><input type="number" value="${item.ah}" style="width:75px;" onchange="updateAH(${i}, this.value)"></td>
+                    <td><input type="number" value="${item.ah}" min="0" style="width:75px;" onchange="updateAH(${i}, this.value)"></td>
                     <td>${item.ah < thMeso ? '<span class="buy-ah">✅ 用楓幣拉拍賣</span>' : '<span class="buy-wc">💎 直接扣 WC 買</span>'}</td>
                     <td>${profit > 0 ? `<span class="profit-good">賺 ${profit.toFixed(1)} 萬</span>` : `<span class="profit-bad">虧 ${Math.abs(profit).toFixed(1)} 萬</span>`}</td>
                 </tr>`;
             });
             document.getElementById('tableBody').innerHTML = html;
         }
-        function updateAH(i, val) { CONFIG.calcItems[i].ah = parseFloat(val) || 0; calculate(); }
+        function updateAH(i, val) {
+            const parsed = parseFloat(val);
+            CONFIG.calcItems[i].ah = parsed >= 0 ? parsed : 0;
+            calculate();
+        }
 
-        // ================= 4. 燈箱相簿 (預載 + 防連點殘影優化版) =================
+        // ================= 4. 燈箱相簿 (預載 + 防連點 + 去背輪廓金光支援) =================
         function initLightbox() {
             const box = document.getElementById("lightbox"), imgEl = document.getElementById("lightbox-img");
             const cap = document.getElementById("lightbox-caption"), prev = document.getElementById("lightbox-prev"), next = document.getElementById("lightbox-next");
@@ -1094,10 +1115,15 @@
             });
 
             function updateBox() {
-                const targetSrc = group[idx].src;
-                cap.textContent = group[idx].nextElementSibling ? group[idx].nextElementSibling.textContent : "";
+                const targetEl = group[idx];
+                const targetSrc = targetEl.src;
+                const isCutout = targetEl.dataset.cutout === "true";
+
+                cap.textContent = targetEl.nextElementSibling ? targetEl.nextElementSibling.textContent : "";
                 const showNav = group.length > 1 ? "flex" : "none";
                 prev.style.display = showNav; next.style.display = showNav;
+
+                imgEl.classList.toggle("is-cutout", isCutout);
 
                 clearTimeout(fadeTimer);
                 if (imgEl.src === targetSrc && imgEl.complete) {
@@ -1106,6 +1132,7 @@
                     imgEl.style.opacity = 0;
                     fadeTimer = setTimeout(() => {
                         imgEl.onload = () => { imgEl.style.opacity = 1; };
+                        imgEl.onerror = () => { imgEl.style.opacity = 1; };
                         imgEl.src = targetSrc;
                         if (imgEl.complete) imgEl.style.opacity = 1;
                     }, 150);
@@ -1246,56 +1273,60 @@
         }
 
         // ================= 8. 🎄 聖誕節專屬特效區 =================
-        const introEl = document.getElementById('xmas-intro');
-        document.body.style.overflow = 'hidden'; // 開場大門顯示時鎖住底層捲軸
+        function initXmasEffects() {
+            const introEl = document.getElementById('xmas-intro');
+            const enterBtn = document.getElementById('enterXmasBtn');
 
-        // 1. 開啟開場大門
-        document.getElementById('enterXmasBtn').addEventListener('click', function(e) {
-            e.target.disabled = true;
-            if (window.unlockBgMusic) window.unlockBgMusic(); // 確保點敲門直接啟動首播音樂
-            window.scrollTo(0, 0); // 確保進場一定在首頁最上方
-            introEl.classList.add('entering-xmas');
-            
-            // 3 秒衝門動畫結束後淡出黑幕，並正式啟動首頁巡航與灑禮物
-            setTimeout(() => {
-                introEl.classList.add('intro-hidden');
-                document.body.style.overflow = '';
-                document.getElementById('patrol-santa-wrapper').classList.add('santa-active');
-                initSantaTrail();
-                setTimeout(() => { introEl.style.display = 'none'; }, 1000);
-            }, 3000);
-        });
-
-        // 2. 滑鼠點擊：冰晶碎片爆破
-        let popTimer = null;
-        document.addEventListener('click', function(e) {
-            // 開場遮罩還沒完全退場前，不觸發點擊爆破
-            if (introEl && introEl.style.display !== 'none') return;
-            if (popTimer) return; 
-            popTimer = setTimeout(() => { popTimer = null; }, 100);
-
-            const popCount = 6;
-            for (let i = 0; i < popCount; i++) {
-                const particle = document.createElement('div');
-                particle.classList.add('xmas-particle');
-                particle.innerText = ['✨', '❄️', '🍭', '🎁'][Math.floor(Math.random() * 4)];
-                particle.style.left = `${e.clientX - 15}px`;
-                particle.style.top = `${e.clientY - 15}px`;
-                
-                const angle = Math.random() * Math.PI * 2;
-                const distance = Math.random() * 50 + 30;
-                const tx = Math.cos(angle) * distance;
-                const ty = Math.sin(angle) * distance;
-                const rot = Math.random() * 360 - 180;
-                
-                particle.style.setProperty('--tx', `${tx}px`);
-                particle.style.setProperty('--ty', `${ty}px`);
-                particle.style.setProperty('--rot', `${rot}deg`);
-                
-                document.body.appendChild(particle);
-                setTimeout(() => { particle.remove(); }, 800);
+            // 1. 開啟開場大門
+            if (enterBtn) {
+                enterBtn.addEventListener('click', function(e) {
+                    e.target.disabled = true;
+                    if (window.unlockBgMusic) window.unlockBgMusic(); // 確保點敲門直接啟動首播音樂
+                    window.scrollTo(0, 0); // 確保進場一定在首頁最上方
+                    introEl.classList.add('entering-xmas');
+                    
+                    // 3 秒衝門動畫結束後淡出黑幕，並正式啟動首頁巡航與灑禮物
+                    setTimeout(() => {
+                        introEl.classList.add('intro-hidden');
+                        document.body.style.overflow = '';
+                        document.getElementById('patrol-santa-wrapper').classList.add('santa-active');
+                        initSantaTrail();
+                        setTimeout(() => { introEl.style.display = 'none'; }, 1000);
+                    }, 3000);
+                });
             }
-        });
+
+            // 2. 滑鼠點擊：冰晶碎片爆破
+            let popTimer = null;
+            document.addEventListener('click', function(e) {
+                // 開場遮罩還沒完全退場前，不觸發點擊爆破
+                if (introEl && introEl.style.display !== 'none') return;
+                if (popTimer) return; 
+                popTimer = setTimeout(() => { popTimer = null; }, 100);
+
+                const popCount = 6;
+                for (let i = 0; i < popCount; i++) {
+                    const particle = document.createElement('div');
+                    particle.classList.add('xmas-particle');
+                    particle.innerText = ['✨', '❄️', '🍭', '🎁'][Math.floor(Math.random() * 4)];
+                    particle.style.left = `${e.clientX - 15}px`;
+                    particle.style.top = `${e.clientY - 15}px`;
+                    
+                    const angle = Math.random() * Math.PI * 2;
+                    const distance = Math.random() * 50 + 30;
+                    const tx = Math.cos(angle) * distance;
+                    const ty = Math.sin(angle) * distance;
+                    const rot = Math.random() * 360 - 180;
+                    
+                    particle.style.setProperty('--tx', `${tx}px`);
+                    particle.style.setProperty('--ty', `${ty}px`);
+                    particle.style.setProperty('--rot', `${rot}deg`);
+                    
+                    document.body.appendChild(particle);
+                    setTimeout(() => { particle.remove(); }, 800);
+                }
+            });
+        }
 
         // ================= 10. 原生表單提交 =================
         function initCustomForm() {
@@ -1357,7 +1388,7 @@
 
         // ================= 12. 🏆 200等極機密驚喜系統 =================
         const SECRET_CONFIG = {
-            // 👇【預告期安全鎖】正式推上 GitHub 前保持 false 與空白，揭曉前 10 分鐘再改 true 並填入資料！
+            // 👇【揭曉正式開關】若尚未要揭曉，請先改回 isReady: false 並清空下方資訊
             isReady: true,
             password: "Ralgris200",
             imageSrc: "公會專屬名牌截圖-神射手(去背).png",
@@ -1374,6 +1405,7 @@
 
         function initSecretEvent() {
             const banner = document.getElementById('goldenBanner');
+            const secretTabBtn = document.querySelector('.sidebar button[data-tab="secretTab"]');
             const input = document.getElementById('secretPwdInput');
             const btn = document.getElementById('secretUnlockBtn');
             const msg = document.getElementById('secretFailMsg');
@@ -1384,8 +1416,7 @@
             // 點擊頂部黃金號外條，直接跳轉到極機密頁籤
             if (banner) {
                 banner.addEventListener('click', () => {
-                    const secretBtn = document.querySelector('.sidebar button[data-tab="secretTab"]');
-                    if (secretBtn) secretBtn.click();
+                    if (secretTabBtn) secretTabBtn.click();
                     document.querySelector('.layout-container')?.scrollIntoView({ behavior: 'smooth' });
                 });
             }
@@ -1425,8 +1456,17 @@
                 if (SECRET_CONFIG.isReady && SECRET_CONFIG.password && val.toLowerCase() === SECRET_CONFIG.password.trim().toLowerCase()) {
                     document.getElementById('secretRevealTitle').textContent = SECRET_CONFIG.revealTitle;
                     document.getElementById('secretRevealSub').textContent = SECRET_CONFIG.revealSub;
-                    document.getElementById('secretRevealImg').src = SECRET_CONFIG.imageSrc;
+                    document.getElementById('secretRevealImg').src = encodeURI(SECRET_CONFIG.imageSrc);
                     document.getElementById('secretRevealCaption').textContent = SECRET_CONFIG.revealTitle;
+
+                    // 同步更新頂部號外條與側邊欄按鈕狀態
+                    if (banner) {
+                        const bannerText = banner.querySelector('.golden-text');
+                        const bannerCta = banner.querySelector('.golden-cta');
+                        if (bannerText) bannerText.textContent = SECRET_CONFIG.revealTitle;
+                        if (bannerCta) bannerCta.textContent = "查看名牌 ▶";
+                    }
+                    if (secretTabBtn) secretTabBtn.textContent = "👑 Lv.200 傳說榮耀";
 
                     lockedBox.style.display = 'none';
                     unlockedBox.style.display = 'block';
@@ -1446,7 +1486,7 @@
 
         document.addEventListener('DOMContentLoaded', () => {
             window.updateAH = updateAH; 
-            initTabs(); calculate(); initTimers(); initLightbox(); initAudio(); initCustomForm(); initSecretEvent();
+            initTabs(); calculate(); initTimers(); initLightbox(); initAudio(); initCustomForm(); initSecretEvent(); initXmasEffects();
         });
     </script>
 </body>

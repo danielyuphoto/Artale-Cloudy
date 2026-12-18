@@ -359,7 +359,7 @@
             100% { transform: translate(var(--tx), var(--ty)) scale(1.5) rotate(var(--rot)); opacity: 0; }
         }
 
-        /* ================= 12. 🏆 黃金號外條 & 極機密檔案頁 ================= */
+        /* ================= 12. 🏆 黃金榮耀快報條 & 浪哥 Lv.200 慶祝專區 ================= */
         .golden-banner {
             max-width: 1100px; margin: 0 auto 28px; padding: 14px 24px;
             background: linear-gradient(135deg, rgba(35, 22, 12, 0.92) 0%, rgba(75, 45, 10, 0.92) 50%, rgba(35, 22, 12, 0.92) 100%);
@@ -384,7 +384,7 @@
         .golden-text { color: #fff6d6; font-size: 19px; font-weight: bold; letter-spacing: 1px; flex: 1; text-align: center; }
         .golden-cta { color: #f1c40f; font-size: 16px; font-weight: bold; white-space: nowrap; flex-shrink: 0; }
 
-        /* 側邊欄極機密按鈕 */
+        /* 側邊欄榮耀慶祝按鈕 */
         .sidebar button.secret-tab-btn {
             background: linear-gradient(135deg, rgba(44, 30, 15, 0.9), rgba(90, 58, 12, 0.9));
             color: #f9e79f; border: 2px solid #f1c40f;
@@ -393,80 +393,58 @@
         .sidebar button.secret-tab-btn:hover { background: linear-gradient(135deg, #5d3a0c, #8e580e); color: #fff; }
         .sidebar button.secret-tab-btn.active { background: linear-gradient(135deg, #d4ac0d, #b7950b); color: #1e1305; border-color: #fff3b0; }
 
-        /* 極機密分頁內容 */
+        /* 浪哥 Lv.200 榮耀慶祝專區 */
         .secret-vault { padding: 35px 25px; text-align: center; border: 2px solid #f1c40f; background: rgba(255, 252, 242, 0.92); }
         .secret-badge {
-            display: inline-block; background: #c0392b; color: #fff; font-size: 15px; font-weight: bold;
-            padding: 5px 16px; border-radius: 20px; letter-spacing: 2px; margin-bottom: 12px;
+            display: inline-block; background: #27ae60; color: #fff; font-size: 15px; font-weight: bold;
+            padding: 5px 16px; border-radius: 20px; letter-spacing: 2px; margin-bottom: 14px;
         }
-        .secret-title { font-size: 30px; color: #b7791f; margin: 0 0 10px; text-shadow: 1px 1px 2px rgba(0,0,0,0.1); }
-        .secret-desc { font-size: 19px; color: #5d4037; margin: 0 0 25px; line-height: 1.7; }
+        #secretUnlockedBox { animation: revealPop 0.8s cubic-bezier(0.175, 0.885, 0.32, 1.275); }
+        @keyframes revealPop { 0% { opacity: 0; transform: scale(0.85); } 100% { opacity: 1; transform: scale(1); } }
+        .secret-reveal-title { font-size: 32px; color: #c0392b; margin: 0 0 12px; text-shadow: 1px 1px 2px rgba(0,0,0,0.1); }
+        .secret-reveal-sub { font-size: 20px; color: #2c3e50; margin: 0 0 26px; line-height: 1.7; }
 
-        /* 神祕剪影盒 + 99.9% 進度條 (從左往右充能) */
-        .mystery-silhouette {
-            max-width: 520px; height: 180px; margin: 0 auto 22px; border-radius: 16px;
-            background: radial-gradient(circle, rgba(241,196,15,0.28) 0%, rgba(25,20,15,0.92) 72%);
-            border: 3px dashed #f1c40f; display: flex; flex-direction: column; align-items: center; justify-content: center;
-            box-shadow: inset 0 0 30px rgba(241, 196, 15, 0.35), 0 8px 20px rgba(0,0,0,0.25);
+        /* 獨照＋專屬名牌展示區 */
+        .secret-showcase { display: flex; flex-direction: column; align-items: center; gap: 22px; }
+        .secret-solo-box { width: 100%; display: flex; justify-content: center; }
+        .secret-solo-img {
+            max-width: 100%; max-height: 460px; width: auto; height: auto;
+            border-radius: 16px; border: 3px solid #f1c40f; cursor: zoom-in;
+            box-shadow: 0 12px 32px rgba(0,0,0,0.3), 0 0 26px rgba(241, 196, 15, 0.55);
+            transition: transform 0.3s ease, box-shadow 0.3s ease; will-change: transform;
         }
-        .mystery-question { font-size: 62px; animation: mysteryFloat 2.4s ease-in-out infinite; filter: drop-shadow(0 0 12px #f1c40f); }
-        .mystery-hint { color: #f9e79f; font-size: 16px; letter-spacing: 2px; margin-top: 6px; font-weight: bold; }
-        @keyframes mysteryFloat { 0%, 100% { transform: translateY(0) scale(1); } 50% { transform: translateY(-8px) scale(1.08); } }
-
-        .secret-progress-wrap { max-width: 480px; margin: 0 auto 25px; text-align: left; }
-        .secret-progress-label { display: flex; justify-content: space-between; font-size: 15px; font-weight: bold; color: #b7791f; margin-bottom: 6px; }
-        .secret-progress-bar { height: 14px; background: rgba(0,0,0,0.12); border-radius: 10px; overflow: hidden; }
-        .secret-progress-fill {
-            width: 99.9%; height: 100%; border-radius: 10px;
-            background: linear-gradient(90deg, #f39c12 0%, #f1c40f 35%, #ffeaa7 50%, #f1c40f 65%, #f39c12 100%);
-            background-size: 200% 100%;
-            animation: energyFlowRight 2s linear infinite;
-        }
-        @keyframes energyFlowRight {
-            0% { background-position: 200% 0; }
-            100% { background-position: 0% 0; }
+        .secret-solo-img:hover {
+            transform: translateY(-4px) scale(1.02);
+            box-shadow: 0 16px 38px rgba(0,0,0,0.38), 0 0 36px rgba(241, 196, 15, 0.85);
         }
 
-        /* 密碼輸入區 */
-        .secret-input-group { display: flex; justify-content: center; gap: 10px; flex-wrap: wrap; margin-bottom: 12px; }
-        .secret-input-group input {
-            padding: 12px 16px; width: 260px; font-size: 17px; border: 2px solid #d4ac0d;
-            border-radius: 10px; font-family: inherit; outline: none; text-align: center;
+        .secret-nameplate-box {
+            width: 100%; padding-top: 18px; border-top: 2px dashed rgba(212, 172, 13, 0.45);
+            display: flex; flex-direction: column; align-items: center; gap: 12px;
         }
-        .secret-input-group input:focus { border-color: #c0392b; box-shadow: 0 0 10px rgba(241, 196, 15, 0.5); }
-        .secret-unlock-btn {
-            padding: 12px 26px; font-size: 18px; font-weight: bold; color: #fff; border: none; border-radius: 10px;
-            background: linear-gradient(135deg, #d35400, #c0392b); cursor: pointer; font-family: inherit; transition: 0.25s;
-        }
-        .secret-unlock-btn:hover { transform: translateY(-2px); box-shadow: 0 6px 14px rgba(192, 57, 43, 0.4); }
-        .secret-msg { min-height: 28px; font-size: 17px; font-weight: bold; color: #c0392b; margin-top: 8px; }
-
-        @keyframes shakeBox {
-            0%, 100% { transform: translateX(0); }
-            20%, 60% { transform: translateX(-8px); }
-            40%, 80% { transform: translateX(8px); }
-        }
-        .shake { animation: shakeBox 0.4s ease; }
-
-        /* 解鎖後的華麗登場畫面 (縮小為 1/3 + 去背輪廓金光) */
-        #secretUnlockedBox { display: none; animation: revealPop 0.8s cubic-bezier(0.175, 0.885, 0.32, 1.275); }
-        @keyframes revealPop { 0% { opacity: 0; transform: scale(0.75); } 100% { opacity: 1; transform: scale(1); } }
-        .secret-reveal-title { font-size: 32px; color: #c0392b; margin: 0 0 10px; }
-        .secret-reveal-sub { font-size: 20px; color: #2c3e50; margin: 0 0 25px; }
-        .secret-reveal-frame { padding: 10px 0; }
-        .secret-reveal-frame img {
+        .secret-sub-label { font-size: 18px; font-weight: bold; color: #b7791f; letter-spacing: 1px; }
+        .secret-nameplate-img {
             max-width: 33%; max-height: 120px; width: auto; height: auto;
             border: none; box-shadow: none; cursor: zoom-in;
             filter: drop-shadow(0 8px 16px rgba(0,0,0,0.35)) drop-shadow(0 0 18px rgba(241, 196, 15, 0.9));
-            transition: transform 0.3s ease, filter 0.3s ease;
-            will-change: transform;
+            transition: transform 0.3s ease, filter 0.3s ease; will-change: transform;
         }
-        .secret-reveal-frame img:hover {
+        .secret-nameplate-img:hover {
             transform: scale(1.06);
             filter: drop-shadow(0 10px 20px rgba(0,0,0,0.4)) drop-shadow(0 0 26px rgba(241, 196, 15, 1));
         }
 
-        /* 揭曉全螢幕煙火紙花 */
+        /* 重溫放煙火按鈕 */
+        .celebrate-replay-btn {
+            margin-top: 20px; padding: 12px 28px; font-size: 18px; font-weight: bold;
+            color: #fff; border: 2px solid #f9e79f; border-radius: 30px; cursor: pointer;
+            background: linear-gradient(135deg, #e67e22, #c0392b); font-family: inherit;
+            box-shadow: 0 6px 15px rgba(192, 57, 43, 0.35); transition: 0.25s;
+        }
+        .celebrate-replay-btn:hover { transform: translateY(-3px) scale(1.04); box-shadow: 0 8px 20px rgba(241, 196, 15, 0.65); }
+        .celebrate-replay-btn:disabled { opacity: 0.7; cursor: default; transform: none; }
+
+        /* 慶祝全螢幕煙火紙花 */
         .celebrate-particle {
             position: fixed; pointer-events: none; z-index: 99998; font-size: 26px;
             animation: celebrateBurst 1.8s cubic-bezier(0.12, 0.8, 0.32, 1) forwards;
@@ -517,8 +495,11 @@
 
             .golden-banner { flex-direction: column; text-align: center; border-radius: 20px; padding: 12px 15px; gap: 6px; margin-bottom: 18px; }
             .golden-text { font-size: 16px; }
-            .secret-title, .secret-reveal-title { font-size: 24px; }
-            .secret-reveal-frame img { max-width: 85%; max-height: 100px; }
+            .secret-vault { padding: 22px 15px; }
+            .secret-reveal-title { font-size: 24px; }
+            .secret-reveal-sub { font-size: 17px; }
+            .secret-solo-img { max-height: 320px; }
+            .secret-nameplate-img { max-width: 85%; max-height: 100px; }
         }
     </style>
 </head>
@@ -556,11 +537,11 @@
         <img src="公會勳章截圖(去背).png" alt="勳章右" class="badge">
     </div>
 
-    <!-- 🏆 公會大事預告：黃金號外條 -->
-    <div id="goldenBanner" class="golden-banner" title="點擊前往查看機密檔案">
-        <span class="golden-tag">📢 Cloudy 緊急號外</span>
-        <span class="golden-text">傳說氣息逼近！12 月底前公會即將誕生歷史級大事件，神祕企劃已進入 99.9% 最終階段…</span>
-        <span class="golden-cta">前往解密 ▶</span>
+    <!-- 🏆 公會榮耀快報：浪哥 200 等慶祝條 -->
+    <div id="goldenBanner" class="golden-banner" title="點擊前往慶祝專區">
+        <span class="golden-tag">🏆 Cloudy 榮耀快報</span>
+        <span class="golden-text">🎉 賀！狂賀【Ralgris(浪哥)】於 2026.12.17 榮登 Lv.200 傳說之巔！ 🎉</span>
+        <span class="golden-cta">前往慶祝 ▶</span>
     </div>
 
     <div class="layout-container">
@@ -572,7 +553,7 @@
             <button data-tab="signupTab">⚔️ 突襲王團報名</button>
             <button data-tab="rosterTab">📜 每週突襲王團隊伍</button>
             <button data-tab="calcTab">💰 點商行情計算表</button>
-            <button data-tab="secretTab" class="secret-tab-btn">🔒 ？？？ (極機密)</button>
+            <button data-tab="secretTab" class="secret-tab-btn">👑 浪哥 Lv.200 榮耀</button>
 
             <!-- Q版音樂控制面板 -->
             <div class="cute-music-player">
@@ -626,6 +607,20 @@
             <!-- 頁籤：公會活動紀錄 -->
             <div id="historyTab" class="tab-content">
                 <div class="history-grid">
+
+                    <div class="history-card">
+                        <span class="history-date">2026.12.17</span>
+                        <h4 class="history-title">【Cloudy 首位200等！恭喜Ralgris浪哥！】</h4>
+                        <div class="photo-count">📸 共 6 張照片 (滑動/放大)</div>
+                        <div class="gallery-container">
+                            <div class="photo-wrapper"><img src="浪哥200等獨照(新名牌).png" loading="lazy" data-index="0" data-group="g6" class="lightbox-trigger" onerror="this.onerror=null;this.src='https://placehold.co/400x250/ecf0f1/7f8c8d?text=圖片載入中'"><div class="photo-caption">恭喜浪哥 200 等！戴上全新專屬神射手名牌帥氣獨照～</div></div>
+                            <div class="photo-wrapper"><img src="浪哥200等大合照-1.jpg" loading="lazy" data-index="1" data-group="g6" class="lightbox-trigger" onerror="this.onerror=null;this.src='https://placehold.co/400x250/ecf0f1/7f8c8d?text=圖片載入中'"><div class="photo-caption">Cloudy 夥伴齊聚見證首位 200 等誕生大合照！</div></div>
+                            <div class="photo-wrapper"><img src="浪哥200等大合照-2.jpg" loading="lazy" data-index="2" data-group="g6" class="lightbox-trigger" onerror="this.onerror=null;this.src='https://placehold.co/400x250/ecf0f1/7f8c8d?text=圖片載入中'"><div class="photo-caption">滿滿祝福！大家一起替浪哥慶祝登頂～</div></div>
+                            <div class="photo-wrapper"><img src="英雄回響技能Get.jpg" loading="lazy" data-index="3" data-group="g6" class="lightbox-trigger" onerror="this.onerror=null;this.src='https://placehold.co/400x250/ecf0f1/7f8c8d?text=圖片載入中'"><div class="photo-caption">傳說技能「英雄回響」順利 Get！</div></div>
+                            <div class="photo-wrapper"><img src="赤紅鼻子騎寵Get.jpg" loading="lazy" data-index="4" data-group="g6" class="lightbox-trigger" onerror="this.onerror=null;this.src='https://placehold.co/400x250/ecf0f1/7f8c8d?text=圖片載入中'"><div class="photo-caption">200 等限定「赤紅鼻子」騎寵入手！</div></div>
+                            <div class="photo-wrapper"><img src="聖誕節企鵝椅子排排坐小插曲.jpg" loading="lazy" data-index="5" data-group="g6" class="lightbox-trigger" onerror="this.onerror=null;this.src='https://placehold.co/400x250/ecf0f1/7f8c8d?text=圖片載入中'"><div class="photo-caption">慶祝小插曲：聖誕節企鵝椅子排排坐超可愛！</div></div>
+                        </div>
+                    </div>
 
                     <div class="history-card">
                         <span class="history-date">2026.09.07</span>
@@ -891,50 +886,32 @@
                 </div>
             </div>
 
-            <!-- 頁籤：🔒 極機密檔案 -->
+            <!-- 頁籤：👑 浪哥 Lv.200 榮耀慶祝專區 -->
             <div id="secretTab" class="tab-content">
                 <div class="glass-panel secret-vault">
-                    <!-- 尚未解鎖（預告期畫面） -->
-                    <div id="secretLockedBox">
-                        <div class="secret-badge">TOP SECRET // CLOUDY 機密企劃</div>
-                        <h3 class="secret-title">👑 傳說降臨・極機密檔案 👑</h3>
-                        <p class="secret-desc">
-                            偵測到公會內有位夥伴正逼近傳說中的頂點…<br>
-                            幹部群已秘密封存一份「專屬榮耀驚喜」，待歷史性時刻來臨即可輸入密鑰解封！
+                    <div id="secretUnlockedBox">
+                        <div class="secret-badge">HALL OF FAME // 2026.12.17 傳說達成</div>
+                        <h3 class="secret-reveal-title">🎉 恭喜【Ralgris(浪哥)】榮登 Lv.200 傳說之巔！ 🎉</h3>
+                        <p class="secret-reveal-sub">
+                            感謝你一路陪伴 Cloudy，從並肩打王到一起走過無數夜晚，<br>
+                            這份由全體夥伴秘密打造的專屬榮耀名牌，獻給我們最罩的神射手！
                         </p>
 
-                        <div class="mystery-silhouette">
-                            <div class="mystery-question">❓</div>
-                            <div class="mystery-hint">SEALED REWARD ・ 2026.12 解封</div>
-                        </div>
-
-                        <div class="secret-progress-wrap">
-                            <div class="secret-progress-label">
-                                <span>⚡ 傳說能量充能中…</span>
-                                <span>99.9%</span>
+                        <div class="secret-showcase">
+                            <div class="secret-solo-box">
+                                <img src="浪哥200等獨照(新名牌).png" alt="浪哥 200等獨照(新名牌)" loading="lazy" data-index="0" data-group="g-secret" class="lightbox-trigger secret-solo-img">
+                                <div class="photo-caption" style="display: none;">🎉 恭喜【Ralgris(浪哥)】榮登 Lv.200！戴上全新專屬名牌帥氣獨照 ✨</div>
                             </div>
-                            <div class="secret-progress-bar">
-                                <div class="secret-progress-fill"></div>
+
+                            <div class="secret-nameplate-box">
+                                <div class="secret-sub-label">✨ Cloudy 全體夥伴特製・神射手專屬名牌 ✨</div>
+                                <img src="公會專屬名牌截圖-神射手(去背).png" alt="浪哥 200等專屬名牌" loading="lazy" data-index="1" data-group="g-secret" data-cutout="true" class="lightbox-trigger secret-nameplate-img">
+                                <div class="photo-caption" style="display: none;">👑 Cloudy 200等專屬神射手名牌（Ralgris 浪哥限定）</div>
                             </div>
                         </div>
 
-                        <div class="secret-input-group">
-                            <input type="text" id="secretPwdInput" placeholder="請輸入解封密鑰…" autocomplete="off">
-                            <button type="button" id="secretUnlockBtn" class="secret-unlock-btn">🔓 嘗試解封</button>
-                        </div>
-                        <div id="secretFailMsg" class="secret-msg"></div>
-                    </div>
-
-                    <!-- 揭曉當天解鎖後的華麗畫面 -->
-                    <div id="secretUnlockedBox">
-                        <div class="secret-badge" style="background: #27ae60;">UNLOCKED // 傳說達成</div>
-                        <h3 id="secretRevealTitle" class="secret-reveal-title"></h3>
-                        <p id="secretRevealSub" class="secret-reveal-sub"></p>
-                        <div class="secret-reveal-frame">
-                            <img id="secretRevealImg" alt="200等專屬名牌" data-index="0" data-group="g-secret" data-cutout="true" class="lightbox-trigger">
-                            <div id="secretRevealCaption" class="photo-caption" style="display: none;"></div>
-                        </div>
-                        <p style="margin-top: 15px; font-size: 16px; color: #7f8c8d;">（點擊專屬名牌可全螢幕放大欣賞 ✨）</p>
+                        <p style="margin-top: 14px; font-size: 16px; color: #7f8c8d;">（點擊獨照或專屬名牌皆可全螢幕放大欣賞 ✨）</p>
+                        <button type="button" id="replayFireworksBtn" class="celebrate-replay-btn">🎆 幫浪哥放煙火慶祝！</button>
                     </div>
                 </div>
             </div>
@@ -1386,44 +1363,19 @@
             });
         }
 
-        // ================= 12. 🏆 200等極機密驚喜系統 =================
-        const SECRET_CONFIG = {
-            // 👇【揭曉正式開關】若尚未要揭曉，請先改回 isReady: false 並清空下方資訊
-            isReady: true,
-            password: "Ralgris200",
-            imageSrc: "公會專屬名牌截圖-神射手(去背).png",
-            revealTitle: "🎉 恭喜【Ralgris(浪哥)】榮登 Lv.200 傳說之巔！ 🎉",
-            revealSub: "感謝你一路陪伴 Cloudy，這是全體夥伴為你秘密打造的專屬榮耀名牌！",
-            failMessages: [
-                "🚫 密碼錯誤！別偷看啦，時候還沒到喔～",
-                "😏 猜錯囉！再亂猜幹部要把你排去打普拉喔！",
-                "🔒 系統拒絕存取！提示：感受到一點傳說的氣息…",
-                "🎁 別再亂試了，裡面的驚喜還沒到解封日啦！",
-                "👀 幹部正在後台盯著你亂猜密碼喔（笑）"
-            ]
-        };
-
+        // ================= 12. 🏆 浪哥 200等榮耀慶祝系統 =================
         function initSecretEvent() {
             const banner = document.getElementById('goldenBanner');
             const secretTabBtn = document.querySelector('.sidebar button[data-tab="secretTab"]');
-            const input = document.getElementById('secretPwdInput');
-            const btn = document.getElementById('secretUnlockBtn');
-            const msg = document.getElementById('secretFailMsg');
-            const lockedBox = document.getElementById('secretLockedBox');
-            const unlockedBox = document.getElementById('secretUnlockedBox');
-            if (!btn) return;
-
-            // 點擊頂部黃金號外條，直接跳轉到極機密頁籤
-            if (banner) {
-                banner.addEventListener('click', () => {
-                    if (secretTabBtn) secretTabBtn.click();
-                    document.querySelector('.layout-container')?.scrollIntoView({ behavior: 'smooth' });
-                });
-            }
-
-            let failIdx = 0;
+            const replayBtn = document.getElementById('replayFireworksBtn');
+            let isLaunching = false;
+            let hasAutoCelebrated = false;
 
             function launchCelebration() {
+                if (isLaunching) return;
+                isLaunching = true;
+                if (replayBtn) replayBtn.disabled = true;
+
                 const icons = ['🎉', '✨', '🏆', '👑', '🎊', '🌟', '🎆', '💛'];
                 const waves = [0, 350, 750];
                 waves.forEach(delay => {
@@ -1444,44 +1396,35 @@
                         }
                     }, delay);
                 });
+
+                setTimeout(() => {
+                    isLaunching = false;
+                    if (replayBtn) replayBtn.disabled = false;
+                }, 2000);
             }
 
-            function tryUnlock() {
-                const val = input.value.trim();
-                if (!val) {
-                    msg.textContent = "⚠️ 至少輸入一點東西嘛～";
-                    return;
-                }
-
-                if (SECRET_CONFIG.isReady && SECRET_CONFIG.password && val.toLowerCase() === SECRET_CONFIG.password.trim().toLowerCase()) {
-                    document.getElementById('secretRevealTitle').textContent = SECRET_CONFIG.revealTitle;
-                    document.getElementById('secretRevealSub').textContent = SECRET_CONFIG.revealSub;
-                    document.getElementById('secretRevealImg').src = encodeURI(SECRET_CONFIG.imageSrc);
-                    document.getElementById('secretRevealCaption').textContent = SECRET_CONFIG.revealTitle;
-
-                    // 同步更新頂部號外條與側邊欄按鈕狀態
-                    if (banner) {
-                        const bannerText = banner.querySelector('.golden-text');
-                        const bannerCta = banner.querySelector('.golden-cta');
-                        if (bannerText) bannerText.textContent = SECRET_CONFIG.revealTitle;
-                        if (bannerCta) bannerCta.textContent = "查看名牌 ▶";
+            // 第一次點進榮耀頁籤時自動放一次煙火
+            if (secretTabBtn) {
+                secretTabBtn.addEventListener('click', () => {
+                    if (!hasAutoCelebrated) {
+                        hasAutoCelebrated = true;
+                        setTimeout(launchCelebration, 250);
                     }
-                    if (secretTabBtn) secretTabBtn.textContent = "👑 Lv.200 傳說榮耀";
-
-                    lockedBox.style.display = 'none';
-                    unlockedBox.style.display = 'block';
-                    launchCelebration();
-                } else {
-                    msg.textContent = SECRET_CONFIG.failMessages[failIdx % SECRET_CONFIG.failMessages.length];
-                    failIdx++;
-                    input.classList.remove('shake');
-                    void input.offsetWidth;
-                    input.classList.add('shake');
-                }
+                });
             }
 
-            btn.addEventListener('click', tryUnlock);
-            input.addEventListener('keydown', (e) => { if (e.key === 'Enter') tryUnlock(); });
+            // 點擊頂部黃金榮耀快報條，直接跳轉到慶祝專區
+            if (banner) {
+                banner.addEventListener('click', () => {
+                    if (secretTabBtn) secretTabBtn.click();
+                    document.querySelector('.layout-container')?.scrollIntoView({ behavior: 'smooth' });
+                });
+            }
+
+            // 手動點擊按鈕重放煙火
+            if (replayBtn) {
+                replayBtn.addEventListener('click', launchCelebration);
+            }
         }
 
         document.addEventListener('DOMContentLoaded', () => {

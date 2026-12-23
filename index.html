@@ -175,7 +175,11 @@
         audio::-webkit-media-controls-panel { background-color: rgba(255, 255, 255, 0.8); }
 
         /* ================= 7. 其他 UI 元件 ================= */
-        .roster-card { width: 106%; margin-left: 0; padding: 10px; }
+         #rosterContainerWrapper {
+            width: 100%;
+            max-width: 995px; /* 960px 欄寬 + 46px 左側列號 + 18px 捲軸 + 22px 卡片邊距 */
+            margin: 0 auto;    /* 區塊置中；若希望靠左貼齊側邊欄，改成 margin: 0; */
+        }
         .embed-container { width: 100%; height: 615px; border: none; border-radius: 12px; background: #fff; }
 
         .sub-tabs { display: flex; flex-wrap: wrap; gap: 10px; margin-bottom: 15px; }
@@ -851,7 +855,7 @@
                         <button data-url="https://docs.google.com/spreadsheets/d/18ScfVsNY4OSDRs3fy71uTyHmD27eYFbvffn0XQ8YrYE/htmlembed?widget=false&chrome=false&gid=245864129">樹王團</button>
                         <button data-url="https://docs.google.com/spreadsheets/d/18ScfVsNY4OSDRs3fy71uTyHmD27eYFbvffn0XQ8YrYE/htmlembed?widget=false&chrome=false&gid=0">龍王團</button>
                         <button data-url="https://docs.google.com/spreadsheets/d/18ScfVsNY4OSDRs3fy71uTyHmD27eYFbvffn0XQ8YrYE/htmlembed?widget=false&chrome=false&gid=486591249">困拉團</button>
-                        <button data-url="https://docs.google.com/spreadsheets/d/18ScfVsNY4OSDRs3fy71uTyHmD27eYFbvffn0XQ8YrYE/htmlembed?widget=false&chrome=false&gid=1399000704">蝴蝶/炎魔團</button>
+                        <button data-url="https://docs.google.com/spreadsheets/d/18ScfVsNY4OSDRs3fy71uTyHmD27eYFbvffn0XQ8YrYE/htmlembed?widget=false&chrome=false&gid=1399000704">炎魔/蝴蝶團</button>
                     </div>
                     <div class="glass-panel roster-card">
                         <iframe id="rosterIframe" class="embed-container" title="每週突襲王團隊伍" loading="lazy"></iframe>
